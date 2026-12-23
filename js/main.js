@@ -50,7 +50,6 @@
             <a href="learn.html#fasting">Fasting & Rest</a>
           </div>
           <div><h4>Contact</h4>
-            <a href="mailto:${SITE.email}">${SITE.email}</a>
             <a href="${wa}" target="_blank" rel="noopener">WhatsApp: ${SITE.phoneDisplay}</a>
             <p>${SITE.location}</p>
             ${SITE.registrationNo ? `<p>Reg. No: ${SITE.registrationNo}</p>` : ""}
@@ -69,7 +68,6 @@
   }
 
   document.querySelectorAll("[data-wa]").forEach((a) => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
-  document.querySelectorAll("[data-email]").forEach((a) => { a.href = `mailto:${SITE.email}`; a.textContent = SITE.email; });
   document.querySelectorAll("[data-phone]").forEach((a) => { a.href = wa; a.textContent = SITE.phoneDisplay; });
   document.querySelectorAll("[data-fee]").forEach((el) => { el.textContent = SITE.consultFee; });
   document.querySelectorAll("[data-minutes]").forEach((el) => { el.textContent = SITE.consultMinutes; });
@@ -266,10 +264,4 @@
       window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     });
   }
-  document.querySelectorAll(".newsletter").forEach((f) => f.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = f.querySelector("input").value;
-    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Subscribe me to updates")}&body=${encodeURIComponent("Please add " + email + " to the Eat Fruits & Heal updates list.")}`;
-    toast("Thank you! 🌿");
-  }));
 })();
